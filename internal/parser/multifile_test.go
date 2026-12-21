@@ -19,7 +19,11 @@ func TestParse_RelativeFileRefsResolveAgainstTheSpec(t *testing.T) {
         id: { type: string }
       required: [id]
 `)
-	writeSpecFile(t, dir, "api.yaml", `openapi: 3.1.0
+	// Deliberately not the spec's directory: this is the CI case.
+	t.Chdir(t.TempDir())
+
+	for _, spec := range []struct{ name, content string }{
+		{"api.yaml", `openapi: 3.1.0
 info: { title: multi, version: "1" }
 paths: {}
 components:
@@ -28,30 +32,40 @@ components:
       type: object
       properties:
         shared: { $ref: "./common.yaml#/components/schemas/Shared" }
-`)
+`},
+		{"api.json", `{
+  "openapi": "3.1.0",
+  "info": {"title": "multi", "version": "1"},
+  "paths": {},
+  "components": {"schemas": {"Local": {
+    "type": "object",
+    "properties": {"shared": {"$ref": "./common.yaml#/components/schemas/Shared"}}
+  }}}
+}`},
+	} {
+		t.Run(spec.name, func(t *testing.T) {
+			writeSpecFile(t, dir, spec.name, spec.content)
+			result, err := Parse(filepath.Join(dir, spec.name), Config{})
+			if err != nil {
+				t.Fatalf("Parse: %v", err)
+			}
 
-	// Deliberately not the spec's directory: this is the CI case.
-	t.Chdir(t.TempDir())
-
-	result, err := Parse(filepath.Join(dir, "api.yaml"), Config{})
-	if err != nil {
-		t.Fatalf("Parse: %v", err)
-	}
-
-	schemas := result.Model.Components.Schemas
-	local, ok := schemas.Get("Local")
-	if !ok {
-		t.Fatal("Local not found")
-	}
-	built, err := local.Schema().Properties.GetOrZero("shared").BuildSchema()
-	if err != nil {
-		t.Fatalf("building the referenced schema: %v", err)
-	}
-	if built == nil || built.Properties == nil || built.Properties.Len() != 1 {
-		t.Fatalf("the reference into common.yaml did not resolve: %+v", built)
-	}
-	if _, ok := built.Properties.Get("id"); !ok {
-		t.Error("the resolved schema is missing the property it declares")
+			schemas := result.Model.Components.Schemas
+			local, ok := schemas.Get("Local")
+			if !ok {
+				t.Fatal("Local not found")
+			}
+			built, err := local.Schema().Properties.GetOrZero("shared").BuildSchema()
+			if err != nil {
+				t.Fatalf("building the referenced schema: %v", err)
+			}
+			if built == nil || built.Properties == nil || built.Properties.Len() != 1 {
+				t.Fatalf("the reference into common.yaml did not resolve: %+v", built)
+			}
+			if _, ok := built.Properties.Get("id"); !ok {
+				t.Error("the resolved schema is missing the property it declares")
+			}
+		})
 	}
 }
 
