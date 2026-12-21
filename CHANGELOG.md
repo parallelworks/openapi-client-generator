@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/parallelworks/openapi-client-generator/compare/v0.4.1...v0.4.2) (2026-12-21)
+
+
+### Miscellaneous Chores
+
+* **deps:** update Go dependencies and CI tooling ([#157](https://github.com/parallelworks/openapi-client-generator/issues/157)) ([09cb649](https://github.com/parallelworks/openapi-client-generator/commit/09cb649cdc91acc52a508e939c30507280356ab9))
+
 ## [0.4.1](https://github.com/parallelworks/openapi-client-generator/compare/v0.4.0...v0.4.1) (2026-10-26)
 
 
