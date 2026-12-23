@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/parallelworks/openapi-client-generator/compare/v0.4.2...v0.5.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* every package that imports a generated client compiles its own copy of the page iterators ([#159](https://github.com/parallelworks/openapi-client-generator/issues/159))
+
+### Performance Improvements
+
+* every package that imports a generated client compiles its own copy of the page iterators ([#159](https://github.com/parallelworks/openapi-client-generator/issues/159)) ([9eee2a6](https://github.com/parallelworks/openapi-client-generator/commit/9eee2a6259c0b44c98bce0b4b46cebbe2cbad5de))
+
 ## [0.4.2](https://github.com/parallelworks/openapi-client-generator/compare/v0.4.1...v0.4.2) (2026-12-21)
 
 
