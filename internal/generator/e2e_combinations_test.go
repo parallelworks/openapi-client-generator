@@ -48,7 +48,7 @@ func TestE2E_Combinations(t *testing.T) {
 		{"pagination.go", "func (c *Client) ListThingsIter", "cursor pagination"},
 		{"pagination.go", "func (c *Client) ListAlertsIter", "offset pagination over a bare array"},
 		{"pagination.go", "func (c *Client) ListReportsIter", "page pagination named perPage"},
-		{"pagination.go", "*PageIterator[Thing]", "an iterator over a union"},
+		{"pagination.go", ") PageIterator[Thing]", "an iterator over a union"},
 
 		// A discriminated union whose variants compose a base and pin their tag
 		// with const.
