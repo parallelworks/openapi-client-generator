@@ -14,7 +14,7 @@ Given any OpenAPI 3.1 (or 3.0) spec, it outputs a complete, idiomatic Go client 
 - **Streaming**: `text/event-stream` responses get a typed `EventStream[T]` read as the server writes it
 - **Authentication**: `AuthProvider` interface with built-in Bearer, API key, and Basic auth, skipped for operations the spec marks as needing none
 - **Error handling** — `APIError` with sentinel errors (`errors.Is`), typed error wrappers with parsed response bodies (`errors.As`), readable messages via `x-ms-primary-error-message`, RFC 9457 problem details via `Problem()`
-- **Pagination**: auto-detected cursor, offset, and page pagination with a generic `PageIterator[T]`
+- **Pagination**: auto-detected cursor, offset, and page pagination with a generic `PageIterator[T]` interface
 - **Retries**: configurable exponential backoff with jitter, honoring `Retry-After` in both forms and declining a wait past `MaxDelay`
 - **Redirects**: followed on the origin that was asked; elsewhere only a GET or HEAD without a body, stripped of its credentials, and never down to plain http
 - **Middleware** — composable request/response middleware chain
